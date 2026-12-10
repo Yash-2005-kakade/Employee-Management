@@ -26,11 +26,25 @@ def search_employee():
         print("Employee not found!")
 
 
+def delete_employee():
+    emp_id = int(input("\nEnter employee ID to delete: "))
+
+    for emp in employees:
+        if emp["id"] == emp_id:
+            employees.remove(emp)
+            print("Employee deleted successfully!")
+            return
+
+    print("Employee not found!")
+
+
 def main():
     print("Welcome to Employee Management System")
 
     view_employees()
     search_employee()
+    delete_employee()
+    view_employees()
 
 
 if __name__ == "__main__":
